@@ -1,5 +1,5 @@
 /* ============================================================
-   QRcraft — logika QR generator (client-side, tanpa server)
+   PRCUISA / qr — logika QR generator (client-side, tanpa server)
    Library: qr-code-styling
    ============================================================ */
 
@@ -20,10 +20,10 @@
     data: "https://",
     margin: 16,
     qrOptions: { errorCorrectionLevel: "Q" },
-    dotsOptions: { color: "#12141a", type: "square" },
+    dotsOptions: { color: "#1e2223", type: "square" },
     backgroundOptions: { color: "#ffffff" },
-    cornersSquareOptions: { color: "#12141a", type: "square" },
-    cornersDotOptions: { color: "#12141a", type: "square" },
+    cornersSquareOptions: { color: "#1e2223", type: "square" },
+    cornersDotOptions: { color: "#1e2223", type: "square" },
     imageOptions: { hideBackgroundDots: true, imageSize: 0.4, margin: 6, crossOrigin: "anonymous" },
   });
   qr.append($("#qrCanvas"));
@@ -183,7 +183,10 @@
     if (raf) cancelAnimationFrame(raf);
     raf = requestAnimationFrame(() => {
       try {
-        qr.update(buildOptions());
+        const o = buildOptions();
+        qr.update(o);
+        const cap = $("#previewCaption");
+        if (cap) cap.textContent = `${activeType} · ${o.width}×${o.height}px · EC ${o.qrOptions.errorCorrectionLevel} · ${o.data.length} char`;
       } catch (e) {
         console.error(e);
       }
@@ -304,11 +307,13 @@
      PRESET
      ============================================================ */
   const PRESETS = {
-    classic: { dot: "square", cs: "square", cd: "square", mode: "solid", fg: "#12141a", bg: "#ffffff" },
-    rounded: { dot: "rounded", cs: "extra-rounded", cd: "dot", mode: "solid", fg: "#12141a", bg: "#ffffff" },
-    dots:    { dot: "dots", cs: "dot", cd: "dot", mode: "solid", fg: "#1f2430", bg: "#ffffff" },
-    neon:    { dot: "extra-rounded", cs: "extra-rounded", cd: "dot", mode: "gradient", g1: "#5b4bff", g2: "#00d4ff", gt: "linear", bg: "#0b0d12" },
-    sunset:  { dot: "classy-rounded", cs: "extra-rounded", cd: "dot", mode: "gradient", g1: "#ff5e62", g2: "#ff9966", gt: "linear", bg: "#ffffff" },
+    prcuisa: { dot: "rounded", cs: "extra-rounded", cd: "dot", mode: "gradient", g1: "#009aa5", g2: "#1e2223", gt: "linear", bg: "#ffffff" },
+    classic: { dot: "square", cs: "square", cd: "square", mode: "solid", fg: "#1e2223", bg: "#ffffff" },
+    rounded: { dot: "rounded", cs: "extra-rounded", cd: "dot", mode: "solid", fg: "#434242", bg: "#f5f4f0" },
+    dots:    { dot: "dots", cs: "dot", cd: "dot", mode: "solid", fg: "#007a83", bg: "#ffffff" },
+    neon:    { dot: "extra-rounded", cs: "extra-rounded", cd: "dot", mode: "gradient", g1: "#00c2cc", g2: "#a78bfa", gt: "linear", bg: "#0d1314" },
+    sunset:  { dot: "classy-rounded", cs: "extra-rounded", cd: "dot", mode: "gradient", g1: "#c94a36", g2: "#ff806e", gt: "linear", bg: "#ffffff" },
+    lime:    { dot: "rounded", cs: "extra-rounded", cd: "dot", mode: "solid", fg: "#c8f169", bg: "#0d1314" },
     mono:    { dot: "classy", cs: "square", cd: "square", mode: "solid", fg: "#000000", bg: "#ffffff" },
   };
 
@@ -381,6 +386,17 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
   }
+
+  /* ============================================================
+     TEMA terang / gelap (disimpan di localStorage)
+     ============================================================ */
+  const root = document.documentElement;
+  $("#themeToggle").addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("prcuisa-theme", next); } catch (e) {}
+  });
+  $("#backTop").addEventListener("click", (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
   /* ---------- Init ---------- */
   update();
