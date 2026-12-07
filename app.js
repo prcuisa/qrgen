@@ -393,10 +393,42 @@
   const root = document.documentElement;
   $("#themeToggle").addEventListener("click", () => {
     const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.classList.add("theme-fade");
     root.setAttribute("data-theme", next);
+    setTimeout(() => root.classList.remove("theme-fade"), 450);
     try { localStorage.setItem("prcuisa-theme", next); } catch (e) {}
   });
   $("#backTop").addEventListener("click", (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  /* ============================================================
+     REVEAL saat scroll + progress bar (ala prcuisa.com)
+     ============================================================ */
+  const revealEls = $$(".reveal-up, .reveal-scale");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("is-in");
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    // stagger kecil untuk elemen sejajar
+    revealEls.forEach((el, i) => { el.style.setProperty("--rd", (i % 3) * 120 + "ms"); io.observe(el); });
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-in"));
+  }
+
+  const bar = $("#scrollProgress");
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+      ticking = false;
+    });
+  }, { passive: true });
 
   /* ---------- Init ---------- */
   update();
