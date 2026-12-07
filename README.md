@@ -1,6 +1,8 @@
-# QRcraft — QR Code Generator Full Fitur
+# PRCUISA / qr — QR Code Generator
 
 Generator QR code lengkap, berjalan **100% di browser** (client-side). Tidak butuh backend, tidak ada data yang dikirim ke server — cocok untuk deploy **static di Vercel** (gratis, tanpa maintenance).
+
+Bagian dari [PRCUISA](https://prcuisa.com), an independent technology lab. Tampilan mengikuti brand system prcuisa.com: palet teal `#009AA5` / electric / lime, Space Grotesk + Inter + JetBrains Mono, serta tema terang dan gelap.
 
 ## Fitur
 
@@ -14,7 +16,8 @@ URL · Teks · Email · Telepon · SMS · WhatsApp · WiFi · vCard (kontak) · 
 - Latar solid atau transparan
 - Upload **logo** di tengah + atur ukuran & sembunyikan piksel di baliknya
 - Ukuran (160–1024 px), margin (quiet zone), level koreksi error (L/M/Q/H)
-- 6 preset cepat: Klasik, Bulat, Titik, Neon, Sunset, Mono
+- 8 preset cepat: PRCUISA, Klasik, Bulat, Titik, Electric, Coral, Lime, Mono
+- Tema terang / gelap (tersimpan di browser)
 
 **Ekspor**
 Unduh **PNG · SVG · JPEG · WebP**, atau salin gambar langsung ke clipboard.
