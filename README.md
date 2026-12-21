@@ -22,6 +22,19 @@ URL · Teks · Email · Telepon · SMS · WhatsApp · WiFi · vCard (kontak) · 
 **Ekspor**
 Unduh **PNG · SVG · JPEG · WebP**, atau salin gambar langsung ke clipboard.
 
+**QR Pro (sekali bayar Rp19.000)**
+Ekspor HD 2048 px & 4096 px (PNG · JPEG · WebP) untuk cetak. Semua fitur di atas tetap gratis tanpa akun.
+Login Google, pembayaran QRIS (PRCUISA Pay) dan lisensi diurus oleh akun PRCUISA lewat satu baris di `index.html`:
+
+```html
+<script src="https://account.prcuisa.com/sdk.js" data-product="qr-generator-pro" defer></script>
+```
+
+`app.js` memanggil `PRCUISA.require("premium_export")` sebelum ekspor HD: pembeli berlisensi langsung lanjut, yang lain
+melihat paywall (masuk → beli). Harga, origin yang diizinkan (`https://qr.prcuisa.com`) dan status produk diatur di
+admin account.prcuisa.com. Pengecekan ini berjalan di browser, jadi bisa diakali oleh pengguna yang paham teknis; untuk
+fitur cetak di perangkat sendiri itu dianggap cukup. Panduan lengkap: `docs/INTEGRATION.md` di repo monetization.
+
 ## Struktur file
 
 ```
@@ -68,4 +81,4 @@ python3 -m http.server 8000
 ```
 
 ## Catatan privasi
-Seluruh proses generate QR terjadi di perangkat pengguna. Logo yang diunggah pun tidak pernah keluar dari browser. Tidak ada tracking dan tidak ada API server.
+Seluruh proses generate QR terjadi di perangkat pengguna. Logo yang diunggah pun tidak pernah keluar dari browser. Tidak ada tracking. Satu-satunya panggilan server adalah ke akun PRCUISA saat Anda memakai Ekspor HD (status lisensi dan pencatatan ekspor; isi QR tidak dikirim).
