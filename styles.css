@@ -800,34 +800,114 @@ input[type="range"]::-moz-range-thumb {
 .dl-primary button { width: 100%; padding: 13px 16px; }
 .dl-secondary { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 
-/* QR Pro: HD export (gated by PRCUISA sdk.js) */
-.hd-group {
-  margin-top: 14px; padding: 14px;
-  border-radius: var(--radius);
-  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-  background: linear-gradient(160deg, var(--accent-soft), transparent 70%);
-  display: flex; flex-direction: column; gap: 10px;
+/* The hidden attribute always wins (sdk.js shows/hides Pro bits with it). */
+[hidden] { display: none !important; }
+
+/* ---------- Export: free block and QR Pro card ---------- */
+.dl-block { display: flex; flex-direction: column; gap: 12px; }
+.dl-label { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dl-tag {
+  font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px;
+  border: 1px solid var(--line-strong); color: var(--text-dim);
 }
-.hd-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.hd-title { font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+.dl-sub { font-size: .7rem; letter-spacing: .04em; color: var(--text-faint); }
+
+/* QR Pro card (gated by PRCUISA sdk.js): neon edge, PRO tag, size cards, locked formats until Pro. */
+.hd-card {
+  position: relative; margin-top: 18px; padding: 18px 16px 16px;
+  border-radius: calc(var(--radius) + 4px);
+  background:
+    linear-gradient(var(--raised), var(--raised)) padding-box,
+    linear-gradient(135deg, #00c2cc, #007a83 45%, #c8f169) border-box;
+  border: 1.5px solid transparent;
+  box-shadow: 0 24px 50px -32px rgba(0, 154, 165, .65);
+  gap: 14px;
+}
+.hd-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%);
+}
+.hd-card > * { position: relative; }
+.hd-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.hd-title { margin: 0; font: 700 1.08rem/1.2 var(--font-display, var(--font-sans)); display: flex; align-items: center; gap: 8px; }
+.hd-sub { margin: 4px 0 0; font-size: .82rem; color: var(--text-dim); }
 .pro-tag {
-  font-size: .62rem; letter-spacing: .12em; padding: 3px 7px; border-radius: 999px;
-  background: var(--accent); color: var(--bg);
+  font-size: .62rem; font-weight: 700; letter-spacing: .14em; padding: 4px 8px; border-radius: 999px;
+  background: linear-gradient(135deg, #007a83, #00c2cc); color: #fff;
 }
-.hd-state { font-size: .72rem; color: var(--text-dim); }
-.hd-state.is-pro { color: var(--lime); }
-.hd-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.hd-size select { width: auto; padding: 7px 30px 7px 12px; font-size: .8rem; border-radius: 999px; }
-.btn-outline.sm { padding: 8px 14px; font-size: .85rem; }
-.hd-row button[aria-busy="true"] { opacity: .6; cursor: progress; }
-/* Lock on the HD buttons until the account has QR Pro (sdk.js sets html[data-prcuisa]). */
-html:not([data-prcuisa="pro"]) .hd-row button::before {
-  content: ""; width: 11px; height: 11px; margin-right: 6px; flex: none; background: currentColor;
+.hd-badge {
+  flex: none; font-size: .72rem; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+  background: #c8f169; color: #0b3b40;
+}
+
+.hd-sizes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hd-size {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px;
+  border-radius: var(--radius-sm, 10px); border: 1px solid var(--line-strong); background: transparent; color: var(--text);
+  font: 500 .85rem/1.2 var(--font-sans); cursor: pointer; text-align: left;
+  transition: border-color var(--dur-fast), background-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.hd-size b { font: 700 1.05rem/1 var(--font-mono); }
+.hd-size small { font-size: .7rem; color: var(--text-faint); }
+.hd-size:hover { border-color: var(--accent); }
+.hd-size.is-active { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+
+.hd-formats { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.hd-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 12px;
+  border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--text);
+  font: 600 .85rem/1 var(--font-sans); cursor: pointer; white-space: nowrap;
+  transition: border-color var(--dur-fast), background-color var(--dur-fast), transform .15s, opacity var(--dur-fast);
+}
+.hd-btn:hover { border-color: var(--accent); color: var(--accent); }
+.hd-btn:active { transform: scale(.97); }
+.hd-main { background: var(--text); color: var(--bg); border-color: var(--text); }
+.hd-main:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hd-btn[aria-busy="true"] { opacity: .7; cursor: progress; }
+.hd-btn[aria-busy="true"] .hd-lock {
+  -webkit-mask: none; mask: none; background: none; border: 2px solid currentColor; border-top-color: transparent;
+  border-radius: 50%; animation: hd-spin .8s linear infinite;
+}
+@keyframes hd-spin { to { transform: rotate(360deg); } }
+/* Lock until the account has QR Pro (sdk.js sets html[data-prcuisa]); hidden for Pro. */
+.hd-lock {
+  width: 12px; height: 12px; flex: none; background: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1Zm2 0h6V7a3 3 0 0 0-6 0v3Z'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1Zm2 0h6V7a3 3 0 0 0-6 0v3Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.prc-account { display: inline-flex; min-height: 38px; align-items: center; }
-.hd-note { margin: 0; font-size: .78rem; color: var(--text-faint); }
+html[data-prcuisa="pro"] .hd-lock { display: none; }
+html[data-prcuisa="pro"] .hd-btn[aria-busy="true"] .hd-lock { display: block; }
+
+.hd-cta {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 14px;
+  border-radius: 14px; background: var(--accent-soft);
+}
+.hd-price { font-size: .8rem; color: var(--text-dim); line-height: 1.35; }
+.hd-price b { display: block; font: 700 1.1rem/1.1 var(--font-sans); color: var(--text); }
+.hd-unlock {
+  flex: none; min-height: 42px; padding: 0 18px; border: 0; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(135deg, #007a83, #00a3ae); color: #fff; font: 700 .9rem/1 var(--font-sans);
+  box-shadow: 0 10px 24px -12px rgba(0, 122, 131, .9); transition: filter var(--dur-fast), transform .15s;
+}
+.hd-unlock:hover { filter: brightness(1.08); }
+.hd-unlock:active { transform: scale(.97); }
+.hd-status { margin: 0; min-height: 0; font-size: .74rem; color: var(--text-dim); }
+.hd-status:empty { display: none; }
+.hd-status.is-error { color: var(--coral, #c94a36); }
+@media (max-width: 560px) {
+  .hd-formats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hd-main { grid-column: 1 / -1; }
+}
+
+/* Header icons: account (PRCUISA sdk.js, compact), theme and support share one size and look. */
+.prc-account {
+  display: inline-flex; align-items: center; min-width: 42px; min-height: 42px;
+  --prcuisa-chip-size: 42px; --prcuisa-chip-bg: var(--raised); --prcuisa-chip-border: var(--line-strong);
+}
+.nav-love { color: var(--coral); text-decoration: none; }
+.nav-love:hover { color: var(--coral); }
+.nav-love svg { transition: transform .3s var(--ease-out); }
+.nav-love:hover svg { transform: scale(1.15); }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -944,12 +1024,11 @@ html:not([data-prcuisa="pro"]) .hd-row button::before {
 @media (max-width: 560px) {
   .nav .wordmark { --mark: 24px; --word-h: .78rem; gap: 8px; }
   .btn-pill { padding: 10px 14px; font-size: .85rem; }
-  .pill-long { display: none; }
   .card-note { display: none; }
   .footer-cols { gap: 40px; }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 340px) {
   .nav .wm-word { display: none; }
 }
 
