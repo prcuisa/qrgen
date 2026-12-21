@@ -548,6 +548,28 @@
               <button class="btn-ghost sm" id="copyImg">Salin gambar</button>
             </div>
           </div>
+
+          <!-- QR Pro: print-quality export. Sign-in, payment and the license come from PRCUISA (sdk.js). -->
+          <div class="hd-group" aria-labelledby="hdTitle">
+            <div class="hd-head">
+              <span class="hd-title" id="hdTitle">Ekspor HD <span class="pro-tag mono">PRO</span></span>
+              <span class="hd-state mono is-pro" data-prcuisa-if="pro" hidden>Aktif ✓</span>
+              <span class="hd-state mono" data-prcuisa-if="guest free trial" hidden><span data-prcuisa-text="price"></span> · sekali bayar</span>
+            </div>
+            <div class="hd-row">
+              <label class="hd-size">
+                <span class="visually-hidden">Ukuran HD</span>
+                <select id="hdSize">
+                  <option value="2048">2048 px</option>
+                  <option value="4096">4096 px</option>
+                </select>
+              </label>
+              <button class="btn-outline sm" id="hdPng">PNG HD</button>
+              <button class="btn-ghost sm" id="hdJpeg">JPEG</button>
+              <button class="btn-ghost sm" id="hdWebp">WebP</button>
+            </div>
+            <p class="hd-note">Tajam untuk cetak: banner, stiker, poster.</p>
+          </div>
         </div>
 
         <div class="tips">
@@ -617,5 +639,7 @@
   <script src="app.js"></script>
   <!-- Support links open donate.prcuisa.com as a pop-up; without JS they open the page. -->
   <script src="https://donate.prcuisa.com/embed.js" defer></script>
+  <!-- PRCUISA account + PRCUISA Pay for QR Pro (sign in with Google, one-time purchase). -->
+  <script src="https://account.prcuisa.com/sdk.js" data-product="qr-generator-pro" defer></script>
 </body>
 </html>

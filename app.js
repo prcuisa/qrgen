@@ -363,6 +363,36 @@
   $("#dlJpeg").addEventListener("click", () => { qr.download(fileName("jpeg")); toast("JPEG diunduh"); });
   $("#dlWebp").addEventListener("click", () => { qr.download(fileName("webp")); toast("WebP diunduh"); });
 
+  /* ---------- Ekspor HD (QR Pro) ----------
+     Sign-in, payment and the license come from PRCUISA (sdk.js in index.html). PRCUISA.require() lets a licensed buyer
+     through and records the export; anyone else gets the PRCUISA paywall (sign in -> buy with QRIS). */
+  async function exportHd(ext, btn) {
+    if (!window.PRCUISA) return toast("Akun PRCUISA belum termuat. Muat ulang halaman.");
+    btn.setAttribute("aria-busy", "true");
+    try {
+      if (!(await PRCUISA.require("premium_export"))) return;
+      const px = parseInt($("#hdSize").value, 10);
+      const o = buildOptions();
+      const scale = px / o.width;
+      o.width = px;
+      o.height = px;
+      o.margin = Math.round(o.margin * scale);
+      o.type = "canvas";
+      const hd = new QRCodeStyling(o);
+      await hd.download({ name: "qrcode-" + activeType + "-" + px + "px-" + Date.now(), extension: ext });
+      toast(ext.toUpperCase() + " HD " + px + " px diunduh");
+    } catch (e) {
+      console.error(e);
+      toast(e && e.message ? e.message : "Ekspor HD gagal. Coba lagi.");
+    } finally {
+      btn.removeAttribute("aria-busy");
+    }
+  }
+  [["#hdPng", "png"], ["#hdJpeg", "jpeg"], ["#hdWebp", "webp"]].forEach(([id, ext]) => {
+    const btn = $(id);
+    btn.addEventListener("click", () => { if (!btn.hasAttribute("aria-busy")) exportHd(ext, btn); });
+  });
+
   $("#copyImg").addEventListener("click", async () => {
     try {
       const blob = await qr.getRawData("png");
