@@ -133,11 +133,13 @@
       </nav>
 
       <div class="nav-actions">
+        <!-- PRCUISA account: "Masuk" with Google, or the buyer's avatar and menu (sdk.js). -->
+        <div class="prc-account" data-prcuisa-account></div>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema terang/gelap">
           <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
           <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
         </button>
-        <a class="btn-pill btn-sheen" href="https://donate.prcuisa.com">Support the lab</a>
+        <a class="btn-pill btn-sheen" href="https://donate.prcuisa.com" aria-label="Support the lab">Support<span class="pill-long"> the lab</span></a>
       </div>
     </div>
   </header>
@@ -554,7 +556,7 @@
             <div class="hd-head">
               <span class="hd-title" id="hdTitle">Ekspor HD <span class="pro-tag mono">PRO</span></span>
               <span class="hd-state mono is-pro" data-prcuisa-if="pro" hidden>Aktif ✓</span>
-              <span class="hd-state mono" data-prcuisa-if="guest free trial" hidden><span data-prcuisa-text="price"></span> · sekali bayar</span>
+              <span class="hd-state mono" data-prcuisa-if="buyable" hidden><span data-prcuisa-text="price"></span> · sekali bayar</span>
             </div>
             <div class="hd-row">
               <label class="hd-size">
