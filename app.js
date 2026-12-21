@@ -365,13 +365,50 @@
 
   /* ---------- Ekspor HD (QR Pro) ----------
      Sign-in, payment and the license come from PRCUISA (sdk.js in index.html). PRCUISA.require() lets a licensed buyer
-     through and records the export; anyone else gets the PRCUISA paywall (sign in -> buy with QRIS). */
+     through and records the export; anyone else gets the PRCUISA paywall (sign in -> buy with QRIS).
+     Every Pro button always answers: a spinner while working, then the download, the paywall or a message. */
+  let hdSize = 2048;
+  const hdStatus = $("#hdStatus");
+  function hdSay(msg, isError) {
+    hdStatus.textContent = msg || "";
+    hdStatus.classList.toggle("is-error", Boolean(isError));
+  }
+
+  $$(".hd-size").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      hdSize = parseInt(btn.dataset.size, 10);
+      $$(".hd-size").forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-checked", String(on));
+      });
+    });
+  });
+
+  /** Waits for sdk.js (loaded with defer from account.prcuisa.com). Null if it did not load (offline, blocked). */
+  function prcuisa(timeoutMs = 6000) {
+    if (window.PRCUISA) return Promise.resolve(window.PRCUISA);
+    return new Promise((resolve) => {
+      const t0 = Date.now();
+      const tick = setInterval(() => {
+        if (window.PRCUISA || Date.now() - t0 > timeoutMs) {
+          clearInterval(tick);
+          resolve(window.PRCUISA || null);
+        }
+      }, 150);
+    });
+  }
+  const SDK_DOWN = "Akun PRCUISA belum termuat. Cek koneksi internet, lalu coba lagi.";
+
   async function exportHd(ext, btn) {
-    if (!window.PRCUISA) return toast("Akun PRCUISA belum termuat. Muat ulang halaman.");
     btn.setAttribute("aria-busy", "true");
+    hdSay("Memeriksa lisensi…");
     try {
-      if (!(await PRCUISA.require("premium_export"))) return;
-      const px = parseInt($("#hdSize").value, 10);
+      const sdk = await prcuisa();
+      if (!sdk) return hdSay(SDK_DOWN, true);
+      if (!(await sdk.require("premium_export"))) return hdSay("");
+      const px = hdSize;
+      hdSay("Membuat " + ext.toUpperCase() + " " + px + " px…");
       const o = buildOptions();
       const scale = px / o.width;
       o.width = px;
@@ -380,10 +417,11 @@
       o.type = "canvas";
       const hd = new QRCodeStyling(o);
       await hd.download({ name: "qrcode-" + activeType + "-" + px + "px-" + Date.now(), extension: ext });
+      hdSay("✓ " + ext.toUpperCase() + " HD " + px + " px diunduh.");
       toast(ext.toUpperCase() + " HD " + px + " px diunduh");
     } catch (e) {
       console.error(e);
-      toast(e && e.message ? e.message : "Ekspor HD gagal. Coba lagi.");
+      hdSay((e && e.message) || "Ekspor HD gagal. Coba lagi.", true);
     } finally {
       btn.removeAttribute("aria-busy");
     }
@@ -391,6 +429,22 @@
   [["#hdPng", "png"], ["#hdJpeg", "jpeg"], ["#hdWebp", "webp"]].forEach(([id, ext]) => {
     const btn = $(id);
     btn.addEventListener("click", () => { if (!btn.hasAttribute("aria-busy")) exportHd(ext, btn); });
+  });
+
+  $("#hdUnlock").addEventListener("click", async () => {
+    const btn = $("#hdUnlock");
+    if (btn.hasAttribute("aria-busy")) return;
+    btn.setAttribute("aria-busy", "true");
+    try {
+      const sdk = await prcuisa();
+      if (!sdk) return hdSay(SDK_DOWN, true);
+      hdSay("");
+      if (await sdk.paywall()) hdSay("✓ QR Pro aktif. Pilih ukuran lalu unduh.");
+    } catch (e) {
+      hdSay((e && e.message) || "Gagal membuka pembayaran. Coba lagi.", true);
+    } finally {
+      btn.removeAttribute("aria-busy");
+    }
   });
 
   $("#copyImg").addEventListener("click", async () => {

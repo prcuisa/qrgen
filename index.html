@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261221-2" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -134,12 +134,14 @@
 
       <div class="nav-actions">
         <!-- PRCUISA account: "Masuk" with Google, or the buyer's avatar and menu (sdk.js). -->
-        <div class="prc-account" data-prcuisa-account></div>
+        <div class="prc-account" data-prcuisa-account="compact"></div>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema terang/gelap">
           <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
           <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
         </button>
-        <a class="btn-pill btn-sheen" href="https://donate.prcuisa.com" aria-label="Support the lab">Support<span class="pill-long"> the lab</span></a>
+        <a class="theme-toggle nav-love" href="https://donate.prcuisa.com" aria-label="Support the lab" title="Support the lab">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.7-1.8 4.7-9.3 9.3-9.3 9.3Z" fill="currentColor"/></svg>
+        </a>
       </div>
     </div>
   </header>
@@ -539,39 +541,52 @@
 
           <p class="preview-caption mono" id="previewCaption">x0 · y0 — pratinjau diperbarui otomatis</p>
 
-          <div class="download-group">
-            <div class="dl-primary">
-              <button class="btn-primary btn-sheen" id="dlPng">Unduh PNG</button>
-              <button class="btn-outline" id="dlSvg">Unduh SVG</button>
+          <!-- Free export: no account needed. -->
+          <section class="dl-block dl-free" aria-labelledby="freeTitle">
+            <div class="dl-label">
+              <span class="dl-tag dl-tag-free mono" id="freeTitle">Gratis</span>
+              <span class="dl-sub mono">hingga 1024 px · tanpa akun</span>
             </div>
-            <div class="dl-secondary">
-              <button class="btn-ghost sm" id="dlJpeg">JPEG</button>
-              <button class="btn-ghost sm" id="dlWebp">WebP</button>
-              <button class="btn-ghost sm" id="copyImg">Salin gambar</button>
+            <div class="download-group">
+              <div class="dl-primary">
+                <button class="btn-primary btn-sheen" id="dlPng">Unduh PNG</button>
+                <button class="btn-outline" id="dlSvg">Unduh SVG</button>
+              </div>
+              <div class="dl-secondary">
+                <button class="btn-ghost sm" id="dlJpeg">JPEG</button>
+                <button class="btn-ghost sm" id="dlWebp">WebP</button>
+                <button class="btn-ghost sm" id="copyImg">Salin gambar</button>
+              </div>
             </div>
-          </div>
+          </section>
 
           <!-- QR Pro: print-quality export. Sign-in, payment and the license come from PRCUISA (sdk.js). -->
-          <div class="hd-group" aria-labelledby="hdTitle">
+          <section class="dl-block hd-card" aria-labelledby="hdTitle">
             <div class="hd-head">
-              <span class="hd-title" id="hdTitle">Ekspor HD <span class="pro-tag mono">PRO</span></span>
-              <span class="hd-state mono is-pro" data-prcuisa-if="pro" hidden>Aktif ✓</span>
-              <span class="hd-state mono" data-prcuisa-if="buyable" hidden><span data-prcuisa-text="price"></span> · sekali bayar</span>
+              <div>
+                <h3 class="hd-title" id="hdTitle"><span class="pro-tag mono">PRO</span> Ekspor HD</h3>
+                <p class="hd-sub">Tajam untuk cetak: banner, stiker, poster.</p>
+              </div>
+              <span class="hd-badge mono" data-prcuisa-if="pro" hidden>✓ Aktif</span>
             </div>
-            <div class="hd-row">
-              <label class="hd-size">
-                <span class="visually-hidden">Ukuran HD</span>
-                <select id="hdSize">
-                  <option value="2048">2048 px</option>
-                  <option value="4096">4096 px</option>
-                </select>
-              </label>
-              <button class="btn-outline sm" id="hdPng">PNG HD</button>
-              <button class="btn-ghost sm" id="hdJpeg">JPEG</button>
-              <button class="btn-ghost sm" id="hdWebp">WebP</button>
+
+            <div class="hd-sizes" role="radiogroup" aria-label="Ukuran HD">
+              <button type="button" class="hd-size is-active" role="radio" aria-checked="true" data-size="2048"><span><b>2048</b> px</span><small>A5–A4</small></button>
+              <button type="button" class="hd-size" role="radio" aria-checked="false" data-size="4096"><span><b>4096</b> px</span><small>A3–banner</small></button>
             </div>
-            <p class="hd-note">Tajam untuk cetak: banner, stiker, poster.</p>
-          </div>
+
+            <div class="hd-formats">
+              <button type="button" class="hd-btn hd-main" id="hdPng"><span class="hd-lock" aria-hidden="true"></span><span class="hd-text">Unduh PNG HD</span></button>
+              <button type="button" class="hd-btn" id="hdJpeg"><span class="hd-lock" aria-hidden="true"></span><span class="hd-text">JPEG</span></button>
+              <button type="button" class="hd-btn" id="hdWebp"><span class="hd-lock" aria-hidden="true"></span><span class="hd-text">WebP</span></button>
+            </div>
+
+            <div class="hd-cta" data-prcuisa-if="guest free trial buyable">
+              <span class="hd-price"><b data-prcuisa-text="price">Rp19.000</b> sekali bayar · lisensi selamanya</span>
+              <button type="button" class="hd-unlock" id="hdUnlock">Buka Pro</button>
+            </div>
+            <p class="hd-status mono" id="hdStatus" role="status" aria-live="polite"></p>
+          </section>
         </div>
 
         <div class="tips">
@@ -638,7 +653,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/lib/qr-code-styling.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=20261221-2"></script>
   <!-- Support links open donate.prcuisa.com as a pop-up; without JS they open the page. -->
   <script src="https://donate.prcuisa.com/embed.js" defer></script>
   <!-- PRCUISA account + PRCUISA Pay for QR Pro (sign in with Google, one-time purchase). -->
